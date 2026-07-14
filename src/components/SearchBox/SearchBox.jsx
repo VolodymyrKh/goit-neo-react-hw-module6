@@ -1,7 +1,12 @@
 import { useId } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { changeFilter } from "../../redux/filtersSlice";
+import { selectNameFilter } from "../../redux/selectors";
 import css from "./SearchBox.module.css";
 
-function SearchBox({ value, onChange }) {
+function SearchBox() {
+  const dispatch = useDispatch();
+  const filter = useSelector(selectNameFilter);
   const fieldId = useId();
 
   return (
@@ -13,8 +18,8 @@ function SearchBox({ value, onChange }) {
         type="text"
         id={fieldId}
         className={css.input}
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
+        value={filter}
+        onChange={(event) => dispatch(changeFilter(event.target.value))}
       />
     </div>
   );
